@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Menu | Foodie Express</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f8f8;
+      color: #333;
+    }
+
+    header {
+      background: #ea580c;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 25px;
+    }
+
+    .cart-link {
+      color: #ea580c;
+      background: white;
+      padding: 11px 18px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 20px;
+      background: #fff1e8;
+    }
+
+    .hero h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #666;
+      font-size: 16px;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .menu-heading {
+      margin-bottom: 25px;
+    }
+
+    .menu-heading h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .menu-heading p {
+      color: #777;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .food-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    }
+
+    .food-card h3 {
+      margin-bottom: 10px;
+      color: #ea580c;
+    }
+
+    .food-card p {
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .food-price {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .add-button {
+      background: #ea580c;
+      color: white;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add-button:hover {
+      background: #c2410c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #888;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Foodie Express</h1>
+    <a class="cart-link" href="/cart">My Cart</a>
+  </header>
+
+  <section class="hero">
+    <h2>Discover Our Delicious Menu</h2>
+    <p>Freshly prepared food, made with love.</p>
+  </section>
+
+  <main>
+    <div class="menu-heading">
+      <h2>Our Food Menu</h2>
+      <p>Explore our delicious selection.</p>
+    </div>
+    <div class="search-container">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search for food..."
+  >
+</div>
+<div class="search-container">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search food by name or category..."
+  >
+
+  <button type="button" id="searchButton">
+    Search
+  </button>
+</div>
+
+    <div class="food-grid" id="foodGrid">
+      Loading food products...
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Foodie Express. All rights reserved.
+  </footer>
+
+  <script src="/menu.js"></script>
+</body>
+</html>

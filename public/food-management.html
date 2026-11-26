@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Management | Foodie Express</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f6fa;
+      color: #333;
+    }
+
+    header {
+      background: #ea580c;
+      color: white;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .back {
+      background: #333;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      margin-bottom: 25px;
+    }
+
+    .panel h2 {
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .add-button {
+      background: #ea580c;
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .add-button:hover {
+      background: #c2410c;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .empty {
+      color: #777;
+      padding: 15px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #888;
+    }
+
+    @media (max-width: 650px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Foodie Express</h1>
+    <a href="/admin">Back to Dashboard</a>
+  </header>
+
+  <main>
+
+    <div class="top">
+      <div>
+        <h2>Food Management</h2>
+        <p>Add and manage restaurant food products.</p>
+      </div>
+
+      <a href="/admin" class="back">Dashboard</a>
+    </div>
+
+    <section class="panel">
+
+      <h2>Add New Food</h2>
+
+      <form id="foodForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="name">Food Name</label>
+            <input type="text" id="name" required>
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select category</option>
+              <option value="Starter">Starter</option>
+              <option value="Main Course">Main Course</option>
+              <option value="Dessert">Dessert</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="price">Price (DKK)</label>
+            <input type="number" id="price" min="0.01" step="0.01" required>
+          </div>
+
+          <div class="field">
+            <label for="image">Image URL</label>
+            <input type="text" id="image" placeholder="Optional image URL">
+          </div>
+
+          <div class="field full">
+            <label for="description">Description</label>
+            <textarea id="description" placeholder="Describe the food..."></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="add-button">Add Food Product</button>
+
+      </form>
+
+    </section>
+
+    <section class="panel">
+
+      <h2>Available Food Products</h2>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Food Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="foodList">
+            <tr>
+              <td colspan="6" class="empty">
+                Food products will appear here.
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Foodie Express. All rights reserved.
+  </footer>
+  <script src="/food-management.js"></script>
+</body>
+</html>
